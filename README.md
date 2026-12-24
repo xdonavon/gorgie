@@ -1,1 +1,66 @@
-# gorgie
+# Gorgie Old Style
+
+A free revival of Ronaldson Old Style (MacKellar, Smiths & Jordan, Philadelphia,
+1884), named for Gorgie, outside Edinburgh, where James Ronaldson was born.
+
+It was drawn from printed pages only. No digital revival was opened, traced or
+measured. No rights are reserved: use it, change it, sell what you make with it.
+
+Made by Donavon Smallwood in collaboration with Claude.
+
+![Specimen](images/specimen.png)
+
+## Use it
+
+On a website, one line in your CSS:
+
+```css
+@import url("https://cdn.jsdelivr.net/gh/xdonavon/gorgie@main/gorgie.css");
+```
+
+`@import` goes at the very top of the file. If you would rather not, paste the
+contents of [`gorgie.css`](gorgie.css) anywhere in it. Then:
+
+```html
+<div class="gorgie">Regular</div>
+<div class="gorgie-light">Light</div>
+```
+
+For the desktop, install the `.otf` files in [`fonts/`](fonts).
+
+| style | weight | |
+|---|---|---|
+| Light | 300 | closest to the printed page |
+| Regular | 400 | heavier, for screens |
+| Bold | 700 | |
+| Italic | 400 | |
+
+## Glyphs
+
+[The full chart](images/glyph-chart.png). Old-style figures, and accented
+letters for Western European use.
+
+Not yet drawn: `! ? ( )` and most symbols (`# % * + / = @`). The roman also
+lacks `&`.
+
+## Sources
+
+- American Type Founders, specimen book, pp. 76–78
+- American Type Founders, *Desk Book of Type Specimens*, pp. 488–489
+- MacKellar, Smiths & Jordan, specimen book, 1892, and its "Ronaldson Series"
+  text settings
+- A page of machinery advertising, 1907
+- Other period specimen pages, for checking
+
+What is historical and what is not is set out in [FINDINGS.md](FINDINGS.md).
+
+## The method
+
+[`src/`](src) holds the working code, and
+[`.claude/skills/`](.claude/skills) the procedure, so that someone else can do
+this for another lost face.
+
+## Licence
+
+[CC0 1.0](LICENSE). The tracing script depends on `potracer`, which is GPL and
+is not included.
