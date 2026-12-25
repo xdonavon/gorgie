@@ -8,6 +8,9 @@ measured. No rights are reserved: use it, change it, sell what you make with it.
 
 Made by Donavon Smallwood in collaboration with Claude.
 
+**Still in progress.** Gorgie is updated as new historical documents are found,
+and as letters and spacing are corrected. Expect the shapes to change.
+
 ![Specimen](images/specimen.png)
 
 ## Use it
@@ -42,6 +45,13 @@ letters for Western European use.
 
 Not yet drawn: `! ? ( )` and most symbols (`# % * + / = @`). The roman also
 lacks `&`.
+
+## Spacing
+
+The sidebearings and kerning are not historical measurements. They are fitted to
+the rhythm of two well-spaced text faces, Liberation Serif (the metrics of Times
+New Roman) and Gelasio (the metrics of Georgia), measured on Gorgie's own shapes.
+No outlines are taken from either.
 
 ## Sources
 
