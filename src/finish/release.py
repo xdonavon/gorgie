@@ -1,5 +1,5 @@
 from fontTools.ttLib import TTFont
-V='1.003'
+V='1.004'
 for s in ('Light','Regular','Bold','Italic'):
     old=TTFont(f'/home/claude/gorgie/fonts/GorgieOldStyle-{s}.otf'); f=TTFont(f'out/final/GorgieOldStyle-{s}.otf')
     for i in (0,5,10,13,14):

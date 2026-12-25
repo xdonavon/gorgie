@@ -78,6 +78,11 @@ def pairzone(a,b):
     za,zb=zone(a),zone(b)
     return za if za==zb else 'x'
 
+# measured against the 10 and 11 pt Ronaldson settings, then judged by eye
+RIGHT={'a':17,'d':12,'f':-28,'h':16,'n':20,'o':-8,'r':-24,'s':-14}
+LEFT={'a':-8,'d':-8,'e':-10,'i':-8,'o':-13,'s':-15,'t':24,'y':18}
+PAIR={('g','i'):18,('r','t'):16}
+
 class Ref:
     def __init__(s,path,xh):
         s.F=Face(path); s.u=xh/s.F.xh
@@ -135,6 +140,10 @@ def space(path,out):
             white=new[a][1]-(ah+new[a][0])+(bl+new[b][0])+depthwhite(a,b)
             d=k*refwhite(a,b)-white
             if abs(d)>=12: kern[a,b]=float(np.clip(d,-110,90))
+    if not italic:                    # letter-by-letter, as set by MacKellar, p. 112
+        for c,b in base.items():
+            l,r=LEFT.get(b,0),RIGHT.get(b,0)
+            new[c]=(new[c][0]+l, new[c][1]+l+r)
     # nothing may touch: hold the true outlines apart, ascenders and descenders included
     ys=np.arange(-300,1000,6.0); raw={c:scan(g.edges(c),ys) for c in base}
     floor=30 if italic else 22
@@ -152,6 +161,7 @@ def space(path,out):
             if not np.isnan(gap).all():
                 m=np.nanmin(gap)+v
                 if m<floor: v+=floor-m
+            if not italic: v+=PAIR.get((base[a],base[b]),0)
             if round(v): full[g.cmap[ord(a)],g.cmap[ord(b)]]=int(round(v))
     # write outlines, advances, kerning
     top=f['CFF '].cff.topDictIndex[0]; cs=top.CharStrings; priv=top.Private

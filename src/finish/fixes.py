@@ -1,3 +1,4 @@
+from fontTools.pens.transformPen import TransformPen
 """Hand redraws of single italic letters, approved on proofs. Applied before spacing."""
 from fontTools.ttLib import TTFont
 from fontTools.pens.t2CharStringPen import T2CharStringPen
@@ -58,6 +59,20 @@ def tails(path,style):
     from fontTools.pens.recordingPen import RecordingPen
     f=TTFont(path); top=f['CFF '].cff.topDictIndex[0]; priv=top.Private; cm=f.getBestCmap(); gs=f.getGlyphSet()
     todo=('t',) if style=='Italic' else ('t','c','\u00e7')
+    if style!='Italic':
+        # the i's head was thin and low beside the v: raise it, the tip more than the peak
+        for ch in 'i\u00ec\u00ed\u00ee\u00ef\u012b':
+            if ord(ch) not in cm: continue
+            n=cm[ord(ch)]; r=RecordingPen(); gs[n].draw(r)
+            def up(p):
+                x,y=p
+                if not 290<y<450: return p
+                peak={'Light':9,'Regular':10,'Bold':12}[style]
+                t=min(max((x-41)/130,0),1)
+                return (x, y+(19+(peak-19)*t)*min((y-290)/45,1))
+            pen=T2CharStringPen(f['hmtx'][n][0]-getattr(priv,'nominalWidthX',0),None)
+            for op,a in r.value: getattr(pen,op)(*[up(p) for p in a])
+            top.CharStrings[n]=pen.getCharString(priv,f['CFF '].cff.GlobalSubrs)
     for ch in todo:
         n=cm[ord(ch)]; r=RecordingPen(); gs[n].draw(r); v=list(r.value)
         x0=min(x for x,y in _points(v))

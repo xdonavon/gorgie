@@ -48,6 +48,13 @@ lacks `&`.
 
 ## Notes
 
+**1.004**
+
+- Roman letters spaced one by one against MacKellar's 10 and 11 pt Ronaldson:
+  tighter after `f` and `r`, roomier after `a`, `h` and `n`.
+- A little more room in `gi` and `rt`.
+- A fuller, taller head on the `i`, to stand level with the `v`.
+
 **1.003**
 
 - A `ct` ligature in all four styles, after MacKellar, p. 113. It is on by
@@ -60,10 +67,11 @@ lacks `&`.
 
 ## Spacing
 
-The sidebearings and kerning are not historical measurements. They are fitted to
-the rhythm of two well-spaced text faces, Liberation Serif (the metrics of Times
-New Roman) and Gelasio (the metrics of Georgia), measured on Gorgie's own shapes.
-No outlines are taken from either.
+The starting fit follows the rhythm of two well-spaced text faces, Liberation
+Serif (the metrics of Times New Roman) and Gelasio (the metrics of Georgia),
+measured on Gorgie's own shapes. No outlines are taken from either. The roman
+lowercase was then adjusted against the printed gaps in MacKellar, p. 112, and
+a few pairs by eye. The italic has not yet been checked against the page.
 
 ## Sources
 
@@ -72,7 +80,8 @@ No outlines are taken from either.
 - American Type Founders, specimen book, pp. 76–78
 - American Type Founders, *Desk Book of Type Specimens*, pp. 488–489
 - MacKellar, Smiths & Jordan, specimen book, 1892, and its "Ronaldson Series"
-  text settings; p. 113 for the `ct` ligature
+  text settings; p. 112 for spacing and
+  p. 113 for the `ct` ligature
 - A page of machinery advertising, 1907
 - Other period specimen pages, for checking
 
