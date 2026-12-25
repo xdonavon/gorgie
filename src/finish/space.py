@@ -8,6 +8,7 @@ from fontTools.pens.basePen import BasePen
 from fontTools.pens.t2CharStringPen import T2CharStringPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
+import ligature
 
 L='/usr/share/fonts/truetype/liberation/LiberationSerif-%s.ttf'
 G='/usr/share/fonts/truetype/google-fonts/ofl/gelasio/Gelasio%s[wght].ttf'
@@ -164,11 +165,33 @@ def space(path,out):
         f['hmtx'][n]=(adv,int(round(min(e[:,0].min(),e[:,2].min())+round(dx))))
     for c in (' ','\u00a0'):
         if ord(c) in g.cmap: f['hmtx'][g.cmap[ord(c)]]=(250,0)
+    ct=add_ligature(g,new,full)
     if 'GPOS' in f: del f['GPOS']
-    fea="languagesystem DFLT dflt;\nlanguagesystem latn dflt;\nfeature kern {\n"+''.join(f"  pos {a} {b} {v};\n" for (a,b),v in sorted(full.items()))+"} kern;\n"
+    if 'GSUB' in f: del f['GSUB']
+    fea="languagesystem DFLT dflt;\nlanguagesystem latn dflt;\nfeature kern {\n"+''.join(f"  pos {a} {b} {v};\n" for (a,b),v in sorted(full.items()))+"} kern;\n"+f"feature liga {{\n  sub {g.cmap[99]} {g.cmap[116]} by {ct};\n}} liga;\n"
     addOpenTypeFeaturesFromString(f,fea)
     f.save(out)
     print(out.split('/')[-1],'k=%.3f'%k,'pairs',len(full))
+
+def add_ligature(g,new,full):
+    f=g.f; n='c_t'; c,t=g.cmap[99],g.cmap[116]
+    path,adv=ligature.build(g,new,full.get((c,t),0))
+    top=f['CFF '].cff.topDictIndex[0]; priv=top.Private; cs=top.CharStrings
+    pen=T2CharStringPen(adv-getattr(priv,'nominalWidthX',0),None); path.draw(pen)
+    code=pen.getCharString(priv,f['CFF '].cff.GlobalSubrs)
+    order=list(f.getGlyphOrder())
+    if n in order: cs[n]=code
+    else:
+        cs.charStringsIndex.append(code); cs.charStrings[n]=len(cs.charStringsIndex)-1
+        if top.charset is not f.glyphOrder: top.charset.append(n)
+        f.setGlyphOrder(order+[n])
+        if top.charset[-1]!=n: top.charset.append(n)
+    f['maxp'].numGlyphs=len(f.getGlyphOrder())
+    f['hmtx'][n]=(adv,int(round(path.bounds[0])))
+    for (a,b),v in list(full.items()):
+        if b==c: full[a,n]=v
+        if a==t: full[n,b]=v
+    return n
 
 if __name__=='__main__':
     space(sys.argv[1],sys.argv[2])

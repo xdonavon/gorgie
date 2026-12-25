@@ -16,6 +16,11 @@ in code, by eye.
   No. 72* as set in the American Type Founders *Handy Specimen Book*, 1897,
   pp. 74–75.
 - Accents, several punctuation marks and the dashes are new drawings.
+- The **ct ligature** follows MacKellar, p. 113, redrawn by eye. The roman joins
+  Gorgie's `c` and `t` with a drawn loop; the italic with a drawn stroke in the
+  shape of the printed one, smoother than the page.
+- The tips of the `t` and `c` tails and the end of the `t` crossbar are cleaner
+  than the print.
 - Capital, x and ascender heights were evened for screen use. The printed face
   is less regular.
 

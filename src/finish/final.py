@@ -24,6 +24,7 @@ for style,w in (('Light',300),('Regular',400),('Bold',700),('Italic',400)):
         if r.nameID==6: r.string=f'GorgieOldStyle-{style}'
     f.save(p)
     if style=='Italic': fixes.apply(p)
+    fixes.tails(p,style)
     space.space(p,p); f=TTFont(p)
     if '--woff2' in sys.argv: f.flavor='woff2'; f.save(f'/home/claude/work/out/GorgieOldStyle-{style}.woff2')
     print('ok',style)

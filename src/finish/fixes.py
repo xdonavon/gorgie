@@ -10,3 +10,75 @@ def apply(path):
         for op,a in ops: getattr(pen,op)(*a)
         top.CharStrings[n]=pen.getCharString(priv,f['CFF '].cff.GlobalSubrs)
     f.save(path)
+
+# ---- c and t: the tail end lies flatter; the right end of the t bar is rounded
+# points are in the coordinates of the published 1.002 fonts, moved to fit
+def P(txt): return [('curveTo',[tuple(map(int,q.split(','))) for q in seg.split()]) for seg in txt.split('|')]
+# Roman t and c tails: the curve rises as in the print; only the very end is
+# blunted. bottom, far right of tip, top of tip, inner point, inner handle
+TAIL={ # style, letter: (segments replaced, least x of reference, B, xr, yt, I, handle)
+ ('Light','t'):(2,2,(176,0),261,52,(211,32),(232,32)),
+ ('Light','c'):(2,36,(223,-10),362,54,(266,27),(316,27)),
+ ('Regular','t'):(6,1,(185,0),280,62,(220,43),(240,43)),
+ ('Regular','c'):(6,18,(228,-10),379,64,(271,38),(322,38)),
+ ('Bold','t'):(7,1,(196,0),302,70,(194,67),(210,52)),
+ ('Bold','c'):(7,17,(238,-10),402,72,(281,44),(330,44)),
+}
+def _tail(style,ch):
+    count,ref,(bx,by),xr,yt,I,h=TAIL[style,ch]
+    r={'Light':9,'Regular':12,'Bold':14}[style]
+    w=xr-bx
+    outer=[(bx+.48*w,by),(xr-.12*w,by+(yt-by)*.42),(xr,yt-r*.8)]
+    cap=[(xr+1,yt-r*.25),(xr-r*.4,yt+1),(xr-r,yt)]
+    back=xr-r-I[0]
+    inner=[(xr-r-back*.35,yt-r*.45),h,I]
+    return count,ref,[('curveTo',outer),('curveTo',cap),('curveTo',inner)]
+# c with cedilla starts its outer curve a little further right and higher
+CED={'Light':(10,3),'Regular':(13,3),'Bold':(-20,4)}
+
+def _points(v): return [p for _,a in v for p in a]
+
+def _round_bar(v):
+    """roman t: a level bar with a round right end"""
+    far=max(x for x,y in _points(v))
+    for i in range(1,len(v)-1):
+        op,a=v[i]
+        if op!='lineTo': continue
+        x,y=a[0]; base=v[i-1][1][-1]
+        if not (x>far-30 and 340<y<400 and base[0]<200 and abs(base[1]-y)<20): continue
+        nop,na=v[i+1]; end=na[-1]
+        if abs(end[1]-y)<4:  lo,hi,j=base[1],end[1],i+2      # Light: ..L(tip) L(top)
+        else:                lo,hi,j=base[1],end[1],i+2      # ..L(tip) L(top)
+        r=(hi-lo)/2; k=0.55*r; x=max(x,end[0])
+        return v[:i]+[('lineTo',[(x-r,lo)]),('curveTo',[(x-r+k,lo),(x,lo+r-k),(x,lo+r)]),
+                      ('curveTo',[(x,hi-r+k),(x-r+k,hi),(x-r,hi)]),('lineTo',[end if end[0]<x-r else (x-r-1,hi)])]+v[j:]
+    raise ValueError('t bar not found')
+
+def tails(path,style):
+    from fontTools.pens.recordingPen import RecordingPen
+    f=TTFont(path); top=f['CFF '].cff.topDictIndex[0]; priv=top.Private; cm=f.getBestCmap(); gs=f.getGlyphSet()
+    todo=('t',) if style=='Italic' else ('t','c','\u00e7')
+    for ch in todo:
+        n=cm[ord(ch)]; r=RecordingPen(); gs[n].draw(r); v=list(r.value)
+        x0=min(x for x,y in _points(v))
+        if style=='Italic':
+            # lower stem: one straight right edge parallel to the left, round foot
+            j=next(j for j,(op,a) in enumerate(v) if op=='curveTo' and abs(a[-1][0]-x0-84)<3 and abs(a[-1][1]-41)<3)
+            stem=P('184,61 170,42 148,42|134,42 127,54 134,74')+[('lineTo',[(222,261)])]+P('232,283 244,308 271,309')
+            v[j:j+6]=[(o,[(x+x0-48,y) for x,y in a]) for o,a in stem]
+            i=next(i for i,(op,a) in enumerate(v) if op=='curveTo' and abs(a[-1][1]-336)<3 and abs(a[-1][0]-x0-251)<6)
+            d=x0-29
+            new=P('269,310 284,317 284,332|284,346 270,351 249,354')
+            v[i:i+2]=[(o,[(x+d,y) for x,y in a]) for o,a in new]
+        else:
+            count,ref,new=_tail(style,'c' if ch!='t' else 't')
+            if ch=='\u00e7':
+                ex,ey=CED[style]; (ax,ay),b,c=new[0][1]
+                new=[('curveTo',[(ax+ex,ay+ey),b,c])]+new[1:]
+            d=x0-ref
+            v[1:1+count]=[(o,[(x+d,y) for x,y in a]) for o,a in new]
+            if ch=='t': v=_round_bar(v)
+        pen=T2CharStringPen(f['hmtx'][n][0]-getattr(priv,'nominalWidthX',0),None)
+        for op,a in v: getattr(pen,op)(*a)
+        top.CharStrings[n]=pen.getCharString(priv,f['CFF '].cff.GlobalSubrs)
+    f.save(path)

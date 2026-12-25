@@ -46,6 +46,18 @@ letters for Western European use.
 Not yet drawn: `! ? ( )` and most symbols (`# % * + / = @`). The roman also
 lacks `&`.
 
+## Notes
+
+**1.003**
+
+- A `ct` ligature in all four styles, after MacKellar, p. 113. It is on by
+  default; CSS `letter-spacing` turns it off.
+- The italic `ct` is the italic `c` and `t` with one connecting stroke, drawn
+  after the print and smoothed.
+- Roman `t`: the crossbar is level and round at its end. The tails of `t` and
+  `c` are blunted at the tip.
+- Italic `t`: a straighter stem, a rounder foot and crossbar end.
+
 ## Spacing
 
 The sidebearings and kerning are not historical measurements. They are fitted to
@@ -60,7 +72,7 @@ No outlines are taken from either.
 - American Type Founders, specimen book, pp. 76–78
 - American Type Founders, *Desk Book of Type Specimens*, pp. 488–489
 - MacKellar, Smiths & Jordan, specimen book, 1892, and its "Ronaldson Series"
-  text settings
+  text settings; p. 113 for the `ct` ligature
 - A page of machinery advertising, 1907
 - Other period specimen pages, for checking
 
