@@ -11,10 +11,10 @@ in code, by eye.
 - **Light** is nearest the page. **Regular** and **Bold** are offsets of it,
   not historical cuts.
 - **Italic** capitals are mostly the roman, slanted and thickened. The
-  lowercase comes chiefly from a passage on Ronaldson and Binny in MacKellar's
-  text settings. Those pages sit under "Ronaldson Series" but are labelled
-  *Old Style No. 4* and *No. 8*; that they match the display roman, No. 72, is
-  not established.
+  lowercase was traced from a passage on Ronaldson and Binny, chiefly in
+  MacKellar's text settings. Its forms agree with the italic of *Old Style
+  No. 72* as set in the American Type Founders *Handy Specimen Book*, 1897,
+  pp. 74–75.
 - Accents, several punctuation marks and the dashes are new drawings.
 - Capital, x and ascender heights were evened for screen use. The printed face
   is less regular.

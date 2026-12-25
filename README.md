@@ -55,6 +55,8 @@ No outlines are taken from either.
 
 ## Sources
 
+- American Type Founders, *Handy Specimen Book*, 1897, pp. 74–75 (*Old Style
+  No. 72*, roman and italic)
 - American Type Founders, specimen book, pp. 76–78
 - American Type Founders, *Desk Book of Type Specimens*, pp. 488–489
 - MacKellar, Smiths & Jordan, specimen book, 1892, and its "Ronaldson Series"
