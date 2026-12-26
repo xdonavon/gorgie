@@ -23,6 +23,9 @@ in code, by eye.
   than the print.
 - The **roman &** is adapted from the italic sort in the MacKellar page footers,
   which are not labelled with a type name. No historical roman & is verified yet.
+- The **$** follows the form on a 1907 *Lard Machinery* advertising page,
+  redrawn by eye. The ball ends borrow from the `f`; the strokes stand more
+  upright than in the print. The italic is adapted.
 - Capital, x and ascender heights were evened for screen use. The printed face
   is less regular.
 

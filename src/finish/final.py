@@ -1,5 +1,5 @@
 """Light, Regular, Bold, Italic. OTFs in out/final; woff2 only with --woff2."""
-import os, sys, subprocess, align, space, fixes
+import os, sys, subprocess, align, space, fixes, dollar
 os.makedirs('out/final',exist_ok=True)
 align.align('/home/claude/work/s45/GorgieOldStyle-Regular.otf','out/final/base-r.otf',0)
 align.align('out/GorgieOldStyle-Italic.otf','out/final/base-i.otf',24.5)
@@ -27,6 +27,7 @@ for style,w in (('Light',300),('Regular',400),('Bold',700),('Italic',400)):
     f.save(p)
     if style=='Italic': fixes.apply(p)
     fixes.tails(p,style)
+    dollar.add(p,style)
     space.space(p,p); f=TTFont(p)
     if '--woff2' in sys.argv: f.flavor='woff2'; f.save(f'/home/claude/work/out/GorgieOldStyle-{style}.woff2')
     print('ok',style)

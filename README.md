@@ -47,6 +47,13 @@ Not yet drawn: `! ? ( )` and most symbols (`# % * + / = @`).
 
 ## Notes
 
+**1.006**
+
+- The `$` redrawn after a 1907 *Lard Machinery* advertising page: two thin
+  slanted strokes through a small `S` with ball ends. The print is very small,
+  so the outline is our own drawing, and its tilt is set by eye. The italic is
+  adapted from it.
+
 **1.005**
 
 - A roman `&`, adapted from the italic one in the footer of the MacKellar pages:
