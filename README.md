@@ -101,9 +101,12 @@ What is historical and what is not is set out in [FINDINGS.md](FINDINGS.md).
 
 ## The method
 
-[`src/`](src) holds the working code, and
-[`.claude/skills/`](.claude/skills) the procedure, so that someone else can do
-this for another lost face.
+[`src/`](src) holds the working code. [`.claude/skills/`](.claude/skills)
+holds the procedure, so that someone else can do this for another lost face:
+
+- [`revive-a-face`](.claude/skills/revive-a-face/SKILL.md): from printed
+  references to a released font.
+- [`beautify`](.claude/skills/beautify/SKILL.md): redrawing rough shapes.
 
 ## Licence
 

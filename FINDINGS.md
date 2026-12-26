@@ -36,3 +36,5 @@ in code, by eye.
 - Give a bold its own file, or the browser fakes one.
 - CFF outlines want outer contours anticlockwise.
 - Check letters in words and on one line, not only one at a time.
+- Renderers hint, and can show flat spots that are not there. Judge a curve
+  from the outline.
