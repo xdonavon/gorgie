@@ -21,6 +21,8 @@ in code, by eye.
   shape of the printed one, smoother than the page.
 - The tips of the `t` and `c` tails and the end of the `t` crossbar are cleaner
   than the print.
+- The **roman &** is adapted from the italic sort in the MacKellar page footers,
+  which are not labelled with a type name. No historical roman & is verified yet.
 - Capital, x and ascender heights were evened for screen use. The printed face
   is less regular.
 

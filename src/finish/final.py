@@ -8,10 +8,12 @@ s=s.replace("OUT='/home/claude/work/out/'","OUT='out/final/'")
 s=s.replace("'/home/claude/work/s45/GorgieOldStyle-Regular.otf'","'out/final/base-r.otf'").replace("'out/GorgieOldStyle-Italic.otf'","'out/final/base-i.otf'")
 s=s.replace("('Regular',","('Light',").replace("; f.flavor='woff2'; f.save(OUT+f'GorgieOldStyle-{style}.woff2')","")
 exec(compile(s,'export','exec'),{})
+import amp; amp.add('out/final/GorgieOldStyle-Light.otf')
 h=open('heavy.py').read()
 for style,dx,dy,w in (('Regular',9,6,400),('Bold',20,9,700)):
     t=h.replace("DX,DY=9,6",f"DX,DY={dx},{dy}").replace("'/home/claude/work/out/GorgieOldStyle-Regular.otf'","'out/final/GorgieOldStyle-Light.otf'").replace("font.save('heavy.otf')",f"font.save('out/final/GorgieOldStyle-{style}.otf')")
     exec(compile(t,'heavy','exec'),{})
+for style in ('Regular','Bold'): amp.add(f'out/final/GorgieOldStyle-{style}.otf',style)
 from fontTools.ttLib import TTFont
 for style,w in (('Light',300),('Regular',400),('Bold',700),('Italic',400)):
     p=f'out/final/GorgieOldStyle-{style}.otf'

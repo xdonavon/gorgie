@@ -43,10 +43,15 @@ For the desktop, install the `.otf` files in [`fonts/`](fonts).
 [The full chart](images/glyph-chart.png). Old-style figures, and accented
 letters for Western European use.
 
-Not yet drawn: `! ? ( )` and most symbols (`# % * + / = @`). The roman also
-lacks `&`.
+Not yet drawn: `! ? ( )` and most symbols (`# % * + / = @`).
 
 ## Notes
+
+**1.005**
+
+- A roman `&`, adapted from the italic one in the footer of the MacKellar pages:
+  stood upright, narrowed, and weighted for each roman. It is not a historical
+  roman, and will give way to one if it is found.
 
 **1.004**
 
